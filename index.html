@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رفيق العمل — نسخة التسليم النهائية المجمّدة</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #162033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .badge.frozen {
+      background: rgba(34, 197, 94, 0.15);
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.4);
+      margin-right: 6px;
+    }
+
+    h1 { margin: 0 0 6px; font-size: 26px; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .stat-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: var(--accent);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 8px;
+      text-align: right;
+      vertical-align: middle;
+    }
+
+    th { color: var(--muted); font-weight: 600; font-size: 13px; }
+
+    .prio {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .prio-high { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .prio-med { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .prio-low { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 600px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-size: 14px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    button:hover { opacity: 0.92; }
+
+    .btn-primary { background: var(--accent); color: #06202a; }
+    .btn-success { background: var(--accent-2); color: #052e16; }
+    .btn-warn { background: var(--warn); color: #291700; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .preset-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .alert {
+      border-radius: 10px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    .alert-error {
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .alert-ok {
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #bbf7d0;
+    }
+
+    .proposal-box {
+      background: var(--card-2);
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    .proposal-box h3 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+
+    .deferred-item {
+      background: rgba(245, 158, 11, 0.1);
+      border-right: 3px solid var(--warn);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .status-log { font-size: 13px; color: var(--muted); margin-top: 10px; }
+    .mini-btn { padding: 4px 8px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <span class="badge">رفيق العمل — نموذج أولي تفاعلي</span>
+        <span class="badge frozen">نسخة التسليم النهائية المجمّدة • مختبرة مع 5 مستخدمين</span>
+        <h1>مساعد إدارة المهام والمستجدات الطارئة</h1>
+        <p class="subtitle">يقترح تعديل الجدول والمهام المؤجلة مع توضيح السبب، ويبقى قرار الاعتماد أو الرفض بيد الموظف دائماً.</p>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-pill" id="responseCounter">زمن الاستجابة: —</div>
+        <button class="btn-ghost" type="button" id="resetBtn">إعادة ضبط البيانات التجريبية</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <div>
+        <div class="card">
+          <h2>جدول مهام اليوم الحالي</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>المهمة</th>
+                <th>الوقت</th>
+                <th>المدة</th>
+                <th>الأولوية</th>
+                <th>الموعد النهائي</th>
+                <th>إجراء</th>
+              </tr>
+            </thead>
+            <tbody id="tasksBody"></tbody>
+          </table>
+          <div class="status-log" id="planStatusText">الحالة: الخطة الحالية نشطة ولم يتم فرض أي تعديل تلقائي.</div>
+        </div>
+
+        <div class="card">
+          <h2>إضافة مهمة يومية يدوياً</h2>
+          <div class="form-row">
+            <div>
+              <label for="newTaskTitle">عنوان المهمة</label>
+              <input id="newTaskTitle" type="text" placeholder="مثال: مراجعة تقرير القسم" />
+            </div>
+            <div>
+              <label for="newTaskTime">الوقت (HH:MM)</label>
+              <input id="newTaskTime" type="text" value="13:00" placeholder="13:00" />
+            </div>
+            <div>
+              <label for="newTaskDuration">المدة (دقيقة)</label>
+              <input id="newTaskDuration" type="number" min="1" value="45" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="newTaskPrio">الأولوية</label>
+              <select id="newTaskPrio">
+                <option value="عالية">عالية</option>
+                <option value="متوسطة" selected>متوسطة</option>
+                <option value="منخفضة">منخفضة</option>
+              </select>
+            </div>
+            <div>
+              <label for="newTaskDeadline">الموعد النهائي</label>
+              <input id="newTaskDeadline" type="text" value="اليوم 17:00" />
+            </div>
+            <div style="display:flex;align-items:flex-end;">
+              <button class="btn-ghost" type="button" id="addTaskBtn" style="width:100%;">إضافة للجدول</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>إدخال مستجد طارئ</h2>
+          <p class="subtitle" style="margin-bottom:12px;">أدخل بيانات المستجد الطارئ أو جرّب أحد السيناريوهات الجاهزة لاختبار التحقق واقتراح التعديل.</p>
+
+          <div class="preset-bar">
+            <button class="btn-ghost mini-btn" type="button" data-preset="normal">سيناريو عادي</button>
+            <button class="btn-ghost mini-btn" type="button" data-preset="edge">سيناريو حدّي (تقارب أولويات)</button>
+            <button class="btn-ghost mini-btn" type="button" data-preset="fail">اختبار فشل (نقص وقت/مدة)</button>
+          </div>
+
+          <div style="margin-bottom:10px;">
+            <label for="emergTitle">وصف المستجد الطارئ</label>
+            <input id="emergTitle" type="text" placeholder="مثال: اجتماع عاجل مع الإدارة" />
+          </div>
+
+          <div class="form-row" style="grid-template-columns:1fr 1fr;">
+            <div>
+              <label for="emergTime">وقت البدء (HH:MM)</label>
+              <input id="emergTime" type="text" placeholder="10:15" />
+            </div>
+            <div>
+              <label for="emergDuration">المدة بالدقيقة (&gt; 0)</label>
+              <input id="emergDuration" type="number" min="1" placeholder="60" />
+            </div>
+          </div>
+
+          <button class="btn-primary" type="button" id="analyzeBtn" style="width:100%;">تحليل وتحديث الجدول</button>
+
+          <div id="validationBox"></div>
+          <div id="proposalContainer"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "rafeeq_al_amal_frozen_v2";
+      const DEFAULT_TASKS = [
+        { id: 1, title: "إعداد عرض الأداء الأسبوعي", time: "10:00", duration: 60, priority: "عالية", deadline: "اليوم 14:00" },
+        { id: 2, title: "الرد على رسائل الشركاء", time: "11:00", duration: 45, priority: "متوسطة", deadline: "اليوم 16:00" },
+        { id: 3, title: "تحديث قائمة المهام الشهرية", time: "12:00", duration: 60, priority: "منخفضة", deadline: "غداً 12:00" }
+      ];
+
+      let tasks = [];
+      let pendingProposal = null;
+      let memoryStore = null;
+
+      function saveTasks(data) {
+        memoryStore = JSON.parse(JSON.stringify(data));
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (_) {}
+      }
+
+      function loadTasks() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length) return parsed;
+          }
+        } catch (_) {}
+        if (Array.isArray(memoryStore) && memoryStore.length) {
+          return JSON.parse(JSON.stringify(memoryStore));
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_TASKS));
+      }
+
+      function normalizeTime(val) {
+        if (!val) return null;
+        const clean = String(val).trim();
+        const match = /^(\d{1,2}):(\d{2})$/.exec(clean);
+        if (!match) return null;
+        const h = Number(match[1]);
+        const m = Number(match[2]);
+        if (h < 0 || h > 23 || m < 0 || m > 59) return null;
+        return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}`;
+      }
+
+      function toMinutes(hhmm) {
+        const [h, m] = hhmm.split(":").map(Number);
+        return h * 60 + m;
+      }
+
+      function fromMinutes(mins) {
+        const norm = ((mins % 1440) + 1440) % 1440;
+        const h = String(Math.floor(norm / 60)).padStart(2, "0");
+        const m = String(norm % 60).padStart(2, "0");
+        return `${h}:${m}`;
+      }
+
+      function prioRank(p) {
+        if (p === "عالية") return 3;
+        if (p === "متوسطة") return 2;
+        return 1;
+      }
+
+      function prioBadge(p) {
+        if (p === "عالية") return `<span class="prio prio-high">عالية</span>`;
+        if (p === "متوسطة") return `<span class="prio prio-med">متوسطة</span>`;
+        return `<span class="prio prio-low">منخفضة</span>`;
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+
+      function overlaps(startA, durA, startB, durB) {
+        return startA < startB + durB && startB < startA + durA;
+      }
+
+      function sortTasksByTime(list) {
+        return [...list].sort((a, b) => toMinutes(a.time) - toMinutes(b.time));
+      }
+
+      function renderTasks() {
+        tasks = sortTasksByTime(tasks);
+        const tbody = document.getElementById("tasksBody");
+        tbody.innerHTML = "";
+
+        if (!tasks.length) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:var(--muted);">لا توجد مهام حالية في الجدول.</td></tr>`;
+          return;
+        }
+
+        tasks.forEach((t) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${escapeHtml(t.title)}</strong></td>
+            <td>${escapeHtml(t.time)}</td>
+            <td>${Number(t.duration)} د</td>
+            <td>${prioBadge(t.priority)}</td>
+            <td>${escapeHtml(t.deadline)}</td>
+            <td><button class="btn-ghost mini-btn del-btn" type="button" data-id="${t.id}">حذف</button></td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll(".del-btn").forEach((btn) => {
+          btn.addEventListener("click", function () {
+            const id = Number(this.getAttribute("data-id"));
+            tasks = tasks.filter((item) => item.id !== id);
+            saveTasks(tasks);
+            renderTasks();
+          });
+        });
+      }
+
+      function showError(msg) {
+        document.getElementById("proposalContainer").innerHTML = "";
+        document.getElementById("validationBox").innerHTML = `
+          <div class="alert alert-error">
+            <strong>تم إيقاف التحليل وحفظ الجدول السابق:</strong><br/>
+            ${escapeHtml(msg)}
+          </div>
+        `;
+      }
+
+      function addManualTask() {
+        const title = document.getElementById("newTaskTitle").value.trim();
+        const time = normalizeTime(document.getElementById("newTaskTime").value);
+        const duration = Number(document.getElementById("newTaskDuration").value);
+        const priority = document.getElementById("newTaskPrio").value;
+        const deadline = document.getElementById("newTaskDeadline").value.trim() || "اليوم 17:00";
+
+        if (!title || !time || !Number.isFinite(duration) || duration <= 0) {
+          showError("تعذرت إضافة المهمة: أدخل عنواناً واضحاً ووقتاً صحيحاً (مثال 13:00) ومدة أكبر من 0 دقيقة.");
+          return;
+        }
+
+        tasks.push({
+          id: Date.now() + Math.floor(Math.random() * 1000),
+          title,
+          time,
+          duration,
+          priority,
+          deadline
+        });
+
+        saveTasks(tasks);
+        document.getElementById("newTaskTitle").value = "";
+        document.getElementById("validationBox").innerHTML = `
+          <div class="alert alert-ok">تمت إضافة المهمة وترتيب الجدول حسب الوقت بنجاح.</div>
+        `;
+        renderTasks();
+      }
+
+      function fillPreset(type) {
+        document.getElementById("validationBox").innerHTML = "";
+        document.getElementById("proposalContainer").innerHTML = "";
+        if (type === "normal") {
+          document.getElementById("emergTitle").value = "مراجعة عاجلة لملف اعتماد";
+          document.getElementById("emergTime").value = "10:15";
+          document.getElementById("emergDuration").value = "60";
+        } else if (type === "edge") {
+          document.getElementById("emergTitle").value = "اتصال طارئ مع مدير المشروع";
+          document.getElementById("emergTime").value = "10:00";
+          document.getElementById("emergDuration").value = "60";
+        } else {
+          document.getElementById("emergTitle").value = "مستجد غير مكتمل البيانات";
+          document.getElementById("emergTime").value = "";
+          document.getElementById("emergDuration").value = "0";
+        }
+      }
+
+      function analyzeEmergency() {
+        const startPerf = performance.now();
+        const title = document.getElementById("emergTitle").value.trim() || "مستجد طارئ";
+        const time = normalizeTime(document.getElementById("emergTime").value);
+        const duration = Number(document.getElementById("emergDuration").value);
+
+        if (!time || !Number.isFinite(duration) || duration <= 0) {
+          const elapsed = ((performance.now() - startPerf) / 1000).toFixed(2);
+          document.getElementById("responseCounter").textContent = `زمن الاستجابة: ${elapsed} ث (توقف آمن)`;
+          showError("المستجد الطارئ يفتقر إلى وقت بدء صحيح (HH:MM) أو مدة موجبة أكبر من صفر. بقيت الخطة السابقة كما هي دون أي تعديل.");
+          return;
+        }
+
+        const emergStart = toMinutes(time);
+        const emergRank = 3;
+        const conflicting = [];
+        const nonConflicting = [];
+
+        tasks.forEach((t) => {
+          const tStart = toMinutes(t.time);
+          if (overlaps(emergStart, duration, tStart, Number(t.duration))) {
+            const tRank = prioRank(t.priority);
+            let reason = "";
+            if (emergRank > tRank) {
+              reason = `تعارض زمني مع المستجد الطارئ (${time}، ${duration} د) وأولوية المهمة «${t.priority}» أقل من أولوية الطارئ.`;
+            } else {
+              reason = `تعارض زمني مع المستجد الطارئ وتقارب في مستوى الأولوية (${t.priority})؛ يُقترح تأجيلها مؤقتاً مع بقاء القرار النهائي للموظف.`;
+            }
+            conflicting.push({ ...t, reason });
+          } else {
+            nonConflicting.push({ ...t });
+          }
+        });
+
+        const deferredWithSlots = conflicting.map((item, idx) => ({
+          ...item,
+          suggestedNewTime: fromMinutes(emergStart + duration + idx * 15)
+        }));
+
+        const keptActive = nonConflicting.map((t) => ({ ...t }));
+        const emergencyItem = {
+          id: Date.now() + 99,
+          title: `[طارئ] ${title}`,
+          time,
+          duration,
+          priority: "عالية",
+          deadline: "فوري اليوم"
+        };
+
+        const suggestedTasks = sortTasksByTime([
+          ...keptActive,
+          emergencyItem,
+          ...deferredWithSlots.map((d, idx) => ({
+            id: d.id,
+            title: d.title,
+            time: d.suggestedNewTime,
+            duration: d.duration,
+            priority: d.priority,
+            deadline: d.deadline
+          }))
+        ]);
+
+        const elapsed = ((performance.now() - startPerf) / 1000).toFixed(2);
+        document.getElementById("responseCounter").textContent = `زمن الاستجابة: ${elapsed} ث (هدف < 3 دقائق)`;
+        document.getElementById("validationBox").innerHTML = `
+          <div class="alert alert-ok">
+            اكتمل التحليل في <strong>${elapsed} ثانية</strong>. تم رصد <strong>${deferredWithSlots.length}</strong> مهمة متعارضة واقتراح خطة مرتبة زمنياً دون فرضها تلقائياً.
+          </div>
+        `;
+
+        pendingProposal = { suggestedTasks, deferredWithSlots, elapsed };
+        renderProposal();
+      }
+
+      function renderProposal() {
+        const container = document.getElementById("proposalContainer");
+        if (!pendingProposal) {
+          container.innerHTML = "";
+          return;
+        }
+
+        const deferredHtml = pendingProposal.deferredWithSlots.length
+          ? pendingProposal.deferredWithSlots.map((d) => `
+              <div class="deferred-item">
+                <strong>تأجيل/إزاحة مقترحة:</strong> ${escapeHtml(d.title)} (كان ${escapeHtml(d.time)} ← مقترح ${escapeHtml(d.suggestedNewTime)})<br/>
+                <strong>السبب:</strong> ${escapeHtml(d.reason)}
+              </div>
+            `).join("")
+          : `<p class="subtitle" style="margin:6px 0;">لا يوجد تعارض زمني مباشر مع مهام الجدول الحالي.</p>`;
+
+        const rowsHtml = pendingProposal.suggestedTasks.map((t) => `
+          <tr>
+            <td>${escapeHtml(t.title)}</td>
+            <td>${escapeHtml(t.time)}</td>
+            <td>${Number(t.duration)} د</td>
+            <td>${prioBadge(t.priority)}</td>
+          </tr>
+        `).join("");
+
+        container.innerHTML = `
+          <div class="proposal-box">
+            <h3>المقترح المحدث (بانتظار قرار الموظف)</h3>
+            <p class="subtitle" style="margin-bottom:8px;">زمن التحليل: ${pendingProposal.elapsed} ثانية • لا يتم تعديل جدولك إلا بعد الضغط على «اعتماد الخطة».</p>
+            ${deferredHtml}
+            <table style="margin-top:8px;">
+              <thead>
+                <tr>
+                  <th>المهمة المقترحة</th>
+                  <th>الوقت</th>
+                  <th>المدة</th>
+                  <th>الأولوية</th>
+                </tr>
+              </thead>
+              <tbody>${rowsHtml}</tbody>
+            </table>
+            <div class="actions">
+              <button class="btn-success" type="button" id="acceptProposalBtn">اعتماد الخطة</button>
+              <button class="btn-danger" type="button" id="rejectProposalBtn">رفض المقترح</button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById("acceptProposalBtn").addEventListener("click", function () {
+          tasks = pendingProposal.suggestedTasks.map((t) => ({ ...t }));
+          saveTasks(tasks);
+          pendingProposal = null;
+          container.innerHTML = `<div class="alert alert-ok">تم اعتماد الخطة المحدثة وتحديث جدول مهام اليوم.</div>`;
+          document.getElementById("planStatusText").textContent = "الحالة: تم اعتماد الخطة المحدثة يدوياً من قِبل الموظف.";
+          renderTasks();
+        });
+
+        document.getElementById("rejectProposalBtn").addEventListener("click", function () {
+          pendingProposal = null;
+          container.innerHTML = `<div class="alert alert-error">تم رفض المقترح؛ وبقي جدولك السابق كما هو دون أي تغيير.</div>`;
+          document.getElementById("planStatusText").textContent = "الحالة: تم رفض المقترح والإبقاء على الجدول السابق.";
+        });
+      }
+
+      function resetDemo() {
+        tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
+        pendingProposal = null;
+        saveTasks(tasks);
+        document.getElementById("validationBox").innerHTML = "";
+        document.getElementById("proposalContainer").innerHTML = "";
+        document.getElementById("emergTitle").value = "";
+        document.getElementById("emergTime").value = "";
+        document.getElementById("emergDuration").value = "";
+        document.getElementById("responseCounter").textContent = "زمن الاستجابة: —";
+        document.getElementById("planStatusText").textContent = "الحالة: تمت إعادة ضبط البيانات التجريبية بنجاح.";
+        renderTasks();
+      }
+
+      document.getElementById("addTaskBtn").addEventListener("click", addManualTask);
+      document.getElementById("analyzeBtn").addEventListener("click", analyzeEmergency);
+      document.getElementById("resetBtn").addEventListener("click", resetDemo);
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", function () {
+          fillPreset(this.getAttribute("data-preset"));
+        });
+      });
+
+      tasks = loadTasks();
+      renderTasks();
+    })();
+  </script>
+</body>
+</html>
